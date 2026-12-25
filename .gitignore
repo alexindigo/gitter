@@ -1,0 +1,11 @@
+# Local secrets
+.envrc
+token
+*.local.toml
+
+# Deno
+coverage/
+node_modules/
+
+# OS
+.DS_Store
