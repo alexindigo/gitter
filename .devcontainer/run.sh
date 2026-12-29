@@ -19,12 +19,13 @@ if ! podman image exists "$image"; then
 fi
 
 terminal=()
-if [[ -t 0 && -t 1 ]]; then terminal=(--interactive --tty); fi
+if [[ -t 0 && -t 1 ]]; then terminal=(--tty); fi
 
-# Keep these limits equal to those in devcontainer.json.
-exec podman run --rm "${terminal[@]}" \
+# Keep these limits equal to those in devcontainer.json. The `z` lets the
+# container read the checkout where SELinux is on.
+exec podman run --rm --interactive "${terminal[@]}" \
   --memory=4g --memory-swap=4g --pids-limit=512 --cpus=4 \
   --userns=keep-id:uid=1000,gid=1000 \
-  --volume "$root:/workspace:rw" \
+  --volume "$root:/workspace:rw,z" \
   --volume gitter-deno-cache:/deno-dir \
   "$image" "$@"
