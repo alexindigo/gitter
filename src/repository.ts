@@ -559,7 +559,7 @@ async function readFiles(
     const data = store.get(id, "blob");
     if (isLfsPointer(data)) {
       throw new GitterError(
-        "unsupported",
+        "lfs",
         `${quoted(path)} is stored with Git LFS, not in the repository.`,
       );
     }

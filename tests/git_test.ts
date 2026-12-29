@@ -354,7 +354,7 @@ const HOSTILE_OUTCOMES: Record<string, [list: string, read: string]> = {
   "path over 512 bytes": ["limit", "limit"],
   "tree bomb": ["limit", "limit"],
   "large file of zeros": ["ok", "limit"],
-  "Git LFS pointer": ["ok", "unsupported"],
+  "Git LFS pointer": ["ok", "lfs"],
 };
 
 for (const format of FORMATS) {

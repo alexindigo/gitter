@@ -449,12 +449,12 @@ Deno.test("a Git LFS pointer is listed, but not read as a file", async () => {
     `"${path}" is stored with Git LFS, not in the repository.`;
   await assertFails(
     opened.readFile("p/big.bin"),
-    "unsupported",
+    "lfs",
     message("p/big.bin"),
   );
   await assertFails(
     opened.readFolder("p"),
-    "unsupported",
+    "lfs",
     message("big.bin"),
   );
   assertEquals(text(await opened.readFile("p/a.txt")), "a");
