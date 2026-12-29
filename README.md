@@ -18,8 +18,6 @@ permission to run other programs.
 deno add jsr:@alexindigo/gitter
 ```
 
-This works from the first release on. Version 0.1.0 is not published yet.
-
 ## Example
 
 ```ts
