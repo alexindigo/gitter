@@ -76,7 +76,7 @@ try {
 | `redirect`           | A redirect to another server, from https to http, too many, or after the first request                  |
 | `http`               | Connection failure, or an HTTP status other than 200                                                    |
 | `not-git`            | The address answers, but not as a git server. Static hosting gives this too                             |
-| `unsupported`        | The server lacks a needed feature or compresses its answers, or the file is in Git LFS                  |
+| `unsupported`        | The server lacks a needed feature or compresses its answers                                             |
 | `refused`            | The server declined and said why                                                                        |
 | `commit-unavailable` | The server does not offer the requested commit, or `commit` is not a full id                            |
 | `empty`              | HEAD names no commit, and `commit` was not given                                                        |
@@ -84,6 +84,7 @@ try {
 | `bad-object`         | Damaged or malformed data                                                                               |
 | `limit`              | One of the limits was reached                                                                           |
 | `unsafe-path`        | A link, a submodule, or a [name that is refused](security.md#names-that-are-refused), also in your path |
+| `lfs`                | The file is stored with Git LFS. `readFolder` gives this when any file in the folder is                 |
 | `not-found`          | No such file or folder in this commit                                                                   |
 
 A missing or private repository gives `http`. So does a missing `--allow-net`
@@ -158,3 +159,6 @@ fail there.
 `deno task check` checks format, lint and types, runs the tests and does a dry
 run of publishing. Some tests compare the results with real git, so git must be
 installed.
+
+`.devcontainer/run.sh` runs the same check in a container that has the right
+Deno and git. It needs rootless Podman. Give it a command to run something else.

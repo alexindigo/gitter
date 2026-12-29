@@ -19,8 +19,7 @@ export interface GitObject {
  * - `redirect`: a redirect that is not allowed, such as to another server
  * - `http`: connection failure, or an HTTP status other than 200
  * - `not-git`: the address answers, but not as a git server
- * - `unsupported`: the server lacks a needed feature or compresses its answers,
- *   or the file is stored with Git LFS
+ * - `unsupported`: the server lacks a needed feature or compresses its answers
  * - `refused`: the server declined the request and said why
  * - `commit-unavailable`: the server does not offer the requested commit, or it
  *   is not a full id
@@ -30,6 +29,7 @@ export interface GitObject {
  * - `limit`: one of the {@linkcode Limits} was reached
  * - `unsafe-path`: a link, a submodule, or a name that must not reach a file
  *   system, also in the path you pass
+ * - `lfs`: the file is stored with Git LFS, not in the repository
  * - `not-found`: no such file or folder in this commit
  */
 export type GitterErrorCode =
@@ -45,6 +45,7 @@ export type GitterErrorCode =
   | "bad-object"
   | "limit"
   | "unsafe-path"
+  | "lfs"
   | "not-found";
 
 /**
