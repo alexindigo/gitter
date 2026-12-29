@@ -5,10 +5,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates git \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 1000 dev \
-    && useradd --create-home --uid 1000 --gid dev --shell /bin/bash dev \
-    && mkdir -p /deno-dir /workspace \
-    && chown dev:dev /deno-dir /workspace
+    && useradd --create-home --uid 1000 --gid dev --shell /bin/bash dev
 
-ENV DENO_DIR=/deno-dir
 USER dev
+# In the home folder, which editors hand over to a user with another id.
+ENV DENO_DIR=/home/dev/.cache/deno
+RUN mkdir -p "$DENO_DIR"
 WORKDIR /workspace

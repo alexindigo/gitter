@@ -27,5 +27,5 @@ exec podman run --rm --interactive "${terminal[@]}" \
   --memory=4g --memory-swap=4g --pids-limit=512 --cpus=4 \
   --userns=keep-id:uid=1000,gid=1000 \
   --volume "$root:/workspace:rw,z" \
-  --volume gitter-deno-cache:/deno-dir \
+  --volume gitter-deno-cache:/home/dev/.cache/deno \
   "$image" "$@"
