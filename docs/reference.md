@@ -158,3 +158,6 @@ fail there.
 `deno task check` checks format, lint and types, runs the tests and does a dry
 run of publishing. Some tests compare the results with real git, so git must be
 installed.
+
+`.devcontainer/run.sh` runs the same check in a container that has the right
+Deno and git. It needs rootless Podman. Give it a command to run something else.

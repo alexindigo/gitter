@@ -1,0 +1,14 @@
+FROM docker.io/denoland/deno:2.9.6
+
+# The tests compare results with real git.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 1000 dev \
+    && useradd --create-home --uid 1000 --gid dev --shell /bin/bash dev \
+    && mkdir -p /deno-dir /workspace \
+    && chown dev:dev /deno-dir /workspace
+
+ENV DENO_DIR=/deno-dir
+USER dev
+WORKDIR /workspace

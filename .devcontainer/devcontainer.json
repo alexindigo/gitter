@@ -1,0 +1,17 @@
+{
+  "name": "gitter",
+  "build": { "dockerfile": "Dockerfile" },
+  // Keep these limits equal to those in run.sh.
+  "runArgs": [
+    "--memory=4g",
+    "--memory-swap=4g",
+    "--pids-limit=512",
+    "--cpus=4"
+  ],
+  "remoteUser": "dev",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": { "extensions": ["denoland.vscode-deno"] }
+  }
+}
